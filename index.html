@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>KFC 风格 iPhone 点餐页</title>
+    <meta
+      name="description"
+      content="一个 KFC 风格的 iPhone 移动端点餐网页演示，包含套餐推荐、分类筛选、优惠券与购物车交互。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="desktop-note">
+        <p class="eyebrow">MOBILE FIRST CONCEPT</p>
+        <h1>肯德基风格 iPhone 网页</h1>
+        <p>
+          以 iPhone 视口为核心做了信息层级、触达 CTA、分类筛选、购物车和多状态处理；桌面端保持居中预览，移动端无缝全宽使用。
+        </p>
+        <ul>
+          <li>品牌红白配色与克制的卡片系统</li>
+          <li>加载、空态、错误、禁用、悬停、激活态齐备</li>
+          <li>不引入依赖，纯 HTML / CSS / JS 即可运行</li>
+        </ul>
+      </aside>
+
+      <main class="phone-frame" aria-label="KFC 风格 iPhone 页面预览">
+        <div class="phone-screen">
+          <header class="topbar">
+            <div class="statusbar" aria-hidden="true">
+              <span>9:41</span>
+              <div class="dynamic-island"></div>
+              <span>5G 100%</span>
+            </div>
+
+            <div class="location-row">
+              <div>
+                <p class="section-label">配送到</p>
+                <button class="location-trigger" type="button">
+                  上海市静安区 · iPhone 优享送
+                  <span aria-hidden="true">▾</span>
+                </button>
+              </div>
+              <button class="icon-button" type="button" aria-label="查看消息">
+                <span aria-hidden="true">🔔</span>
+              </button>
+            </div>
+
+            <section class="hero-card">
+              <div class="hero-copy">
+                <p class="hero-badge">KFC SUPER DEAL</p>
+                <h2>疯狂星期四 · iPhone 专享桶</h2>
+                <p>
+                  香辣鸡腿堡、吮指原味鸡、薯条与冰可乐一屏直达，25 分钟内极速送达。
+                </p>
+                <div class="hero-actions">
+                  <button class="primary-button" type="button" data-scroll-target="#menu-section">
+                    立即点餐
+                  </button>
+                  <button class="secondary-button" type="button">查看门店</button>
+                </div>
+              </div>
+              <div class="hero-visual" aria-hidden="true">
+                <div class="bucket-lid"></div>
+                <div class="bucket-body">
+                  <span class="stripe"></span>
+                  <span class="stripe"></span>
+                  <span class="stripe"></span>
+                </div>
+                <div class="fries"></div>
+                <div class="drink"></div>
+              </div>
+            </section>
+          </header>
+
+          <section class="promo-strip" aria-label="优惠信息">
+            <article class="promo-card promo-card--accent">
+              <p class="promo-title">限时优惠</p>
+              <strong>买 1 桶立减 ¥18</strong>
+              <span>结算时自动使用</span>
+            </article>
+            <article class="promo-card">
+              <p class="promo-title">配送状态</p>
+              <strong>22 分钟送达</strong>
+              <span>高峰期已优先排队</span>
+            </article>
+          </section>
+
+          <section class="section-block" id="menu-section">
+            <div class="section-head">
+              <div>
+                <p class="section-label">菜单</p>
+                <h3>爆款套餐</h3>
+              </div>
+              <button class="text-button" type="button" id="refreshButton">刷新菜单</button>
+            </div>
+
+            <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="菜单分类"></div>
+
+            <div class="feedback-panel is-hidden" id="loadingState" aria-live="polite">
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+            </div>
+
+            <div class="feedback-panel error-panel is-hidden" id="errorState" role="alert">
+              <h4>菜单同步失败</h4>
+              <p>当前网络波动，暂时无法拉取最新套餐，请稍后重试。</p>
+              <button class="primary-button" type="button" id="retryButton">重新加载</button>
+            </div>
+
+            <div class="feedback-panel empty-panel is-hidden" id="emptyState">
+              <h4>这个分类暂时售罄</h4>
+              <p>换一个分类看看，或者直接查看今日推荐组合。</p>
+            </div>
+
+            <div class="menu-list" id="menuList"></div>
+          </section>
+
+          <section class="section-block highlight-block">
+            <div class="section-head">
+              <div>
+                <p class="section-label">会员券包</p>
+                <h3>今晚再省一点</h3>
+              </div>
+            </div>
+
+            <article class="coupon-card">
+              <div>
+                <p class="coupon-value">¥12</p>
+                <p class="coupon-meta">满 ¥59 可用 · 堂食/外送通用</p>
+              </div>
+              <button class="secondary-button" id="couponButton" type="button">立即领取</button>
+            </article>
+          </section>
+
+          <section class="section-block status-grid" aria-label="服务说明">
+            <article class="status-card">
+              <span aria-hidden="true">🛵</span>
+              <strong>极速配送</strong>
+              <p>骑手已在 3 公里内待命</p>
+            </article>
+            <article class="status-card">
+              <span aria-hidden="true">🍗</span>
+              <strong>现炸现做</strong>
+              <p>下单后开始备餐，口感更稳定</p>
+            </article>
+            <article class="status-card">
+              <span aria-hidden="true">📱</span>
+              <strong>iPhone 友好</strong>
+              <p>为窄屏触达与单手操作优化</p>
+            </article>
+          </section>
+
+          <footer class="cart-bar">
+            <div>
+              <p class="cart-caption">已选商品</p>
+              <strong id="cartSummary">0 件 · ¥0</strong>
+            </div>
+            <button class="checkout-button" id="checkoutButton" type="button" disabled>
+              去结算
+            </button>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
