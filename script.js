@@ -91,11 +91,22 @@ const couponButton = document.querySelector('#couponButton');
 const cartSummary = document.querySelector('#cartSummary');
 const checkoutButton = document.querySelector('#checkoutButton');
 const toast = document.querySelector('#toast');
+const phoneScreen = document.querySelector('.phone-screen');
+const experienceTabs = Array.from(document.querySelectorAll('[data-experience-tab]'));
+const experiencePanels = Array.from(document.querySelectorAll('[data-experience-panel]'));
+const daypartTabs = Array.from(document.querySelectorAll('[data-daypart-tab]'));
+const mcdCartSummary = document.querySelector('#mcdCartSummary');
+const mcdCheckoutButton = document.querySelector('#mcdCheckoutButton');
 
 const state = {
   activeCategory: 'all',
   quantities: Object.fromEntries(products.map((product) => [product.id, 0])),
   couponCollected: false,
+  activeExperience: 'kfc',
+  mcdCart: {
+    count: 0,
+    total: 0,
+  },
 };
 
 let toastTimer = null;
@@ -110,6 +121,24 @@ function setPanelVisibility({ loading = false, error = false, empty = false, men
   errorState.classList.toggle('is-hidden', !error);
   emptyState.classList.toggle('is-hidden', !empty);
   menuList.classList.toggle('is-hidden', !menu);
+}
+
+function setActiveExperience(experience) {
+  state.activeExperience = experience;
+  phoneScreen.classList.toggle('is-mcd-active', experience === 'mcd');
+
+  experienceTabs.forEach((tab) => {
+    const isActive = tab.dataset.experienceTab === experience;
+    tab.classList.toggle('is-active', isActive);
+    tab.setAttribute('aria-selected', String(isActive));
+    tab.tabIndex = isActive ? 0 : -1;
+  });
+
+  experiencePanels.forEach((panel) => {
+    const isActive = panel.dataset.experiencePanel === experience;
+    panel.classList.toggle('is-active', isActive);
+    panel.hidden = !isActive;
+  });
 }
 
 function showToast(message) {
@@ -210,6 +239,11 @@ function updateCart() {
   }
 }
 
+function updateMcdCart() {
+  mcdCartSummary.textContent = `${state.mcdCart.count} 件 · ¥${state.mcdCart.total}`;
+  mcdCheckoutButton.disabled = state.mcdCart.count === 0;
+}
+
 function syncMenu({ forceError = false } = {}) {
   setPanelVisibility({ loading: true });
 
@@ -265,9 +299,91 @@ function handleStepperClick(event) {
   updateCart();
 }
 
+function handleExperienceTabClick(event) {
+  const tab = event.target.closest('[data-experience-tab]');
+
+  if (!tab) {
+    return;
+  }
+
+  setActiveExperience(tab.dataset.experienceTab);
+}
+
+function handleExperienceTabKeydown(event) {
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+    return;
+  }
+
+  event.preventDefault();
+
+  const currentIndex = experienceTabs.findIndex((tab) => tab.dataset.experienceTab === state.activeExperience);
+  const lastIndex = experienceTabs.length - 1;
+  let nextIndex = currentIndex;
+
+  if (event.key === 'ArrowRight') {
+    nextIndex = currentIndex === lastIndex ? 0 : currentIndex + 1;
+  }
+
+  if (event.key === 'ArrowLeft') {
+    nextIndex = currentIndex === 0 ? lastIndex : currentIndex - 1;
+  }
+
+  if (event.key === 'Home') {
+    nextIndex = 0;
+  }
+
+  if (event.key === 'End') {
+    nextIndex = lastIndex;
+  }
+
+  const nextTab = experienceTabs[nextIndex];
+  setActiveExperience(nextTab.dataset.experienceTab);
+  nextTab.focus();
+}
+
+function handleDaypartClick(event) {
+  const tab = event.target.closest('[data-daypart-tab]');
+
+  if (!tab) {
+    return;
+  }
+
+  daypartTabs.forEach((item) => {
+    const isActive = item === tab;
+    item.classList.toggle('is-active', isActive);
+    item.setAttribute('aria-pressed', String(isActive));
+  });
+
+  showToast(tab.dataset.daypartMessage);
+}
+
+function handleMcdAddClick(event) {
+  const button = event.target.closest('[data-mcd-add]');
+
+  if (!button) {
+    return;
+  }
+
+  const price = Number(button.dataset.productPrice);
+  state.mcdCart.count += 1;
+  state.mcdCart.total += price;
+  updateMcdCart();
+  showToast(`已加入${button.dataset.productName}`);
+}
+
 function initActions() {
+  document.querySelector('.experience-tabs').addEventListener('click', handleExperienceTabClick);
+  document.querySelector('.experience-tabs').addEventListener('keydown', handleExperienceTabKeydown);
   categoryTabs.addEventListener('click', handleTabClick);
   menuList.addEventListener('click', handleStepperClick);
+  document.querySelector('#mcd-panel').addEventListener('click', handleDaypartClick);
+  document.querySelector('#mcd-panel').addEventListener('click', handleMcdAddClick);
+
+  document.querySelectorAll('[data-toast-message]').forEach((button) => {
+    button.addEventListener('click', () => {
+      showToast(button.dataset.toastMessage);
+    });
+  });
 
   refreshButton.addEventListener('click', () => {
     showToast('菜单已刷新到最新时段');
@@ -310,6 +426,7 @@ function initActions() {
 function init() {
   renderTabs();
   initActions();
+  updateMcdCart();
 
   const demoState = getQueryState();
 

@@ -104,16 +104,25 @@ button {
   overflow: auto;
   border-radius: 30px;
   background: linear-gradient(180deg, #fff7f4 0%, #f8f3ef 100%);
+  transition: background 0.22s ease;
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.phone-screen.is-mcd-active {
+  background: linear-gradient(180deg, #fff7dd 0%, #fffaf0 48%, #f6efe1 100%);
 }
 
 .phone-screen::-webkit-scrollbar {
   display: none;
 }
 
+.screen-chrome {
+  padding: 18px 18px 0;
+}
+
 .topbar {
-  padding: 18px 18px 10px;
+  padding: 12px 18px 10px;
 }
 
 .statusbar,
@@ -143,7 +152,7 @@ button {
 .statusbar {
   font-size: 0.82rem;
   font-weight: 700;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .dynamic-island {
@@ -151,6 +160,61 @@ button {
   height: 30px;
   border-radius: 999px;
   background: #111111;
+}
+
+.experience-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid rgba(31, 31, 31, 0.06);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 24px rgba(37, 17, 22, 0.08);
+}
+
+.experience-tab {
+  min-height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-weight: 800;
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.experience-tab.is-active {
+  background: var(--brand);
+  color: #ffffff;
+  box-shadow: 0 8px 16px rgba(228, 0, 43, 0.18);
+}
+
+.phone-screen.is-mcd-active .experience-tab.is-active {
+  background: #ffc72c;
+  color: #2b1d08;
+  box-shadow: 0 8px 16px rgba(255, 199, 44, 0.32);
+}
+
+.experience-tab:hover {
+  transform: translateY(-1px);
+}
+
+.experience-tab:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.experience-tab:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 2px;
+}
+
+.experience-panel:not(.is-active) {
+  display: none;
 }
 
 .location-trigger,
@@ -704,6 +768,408 @@ button {
   min-width: 132px;
 }
 
+.mcd-panel .section-label,
+.mcd-panel .promo-title,
+.mcd-panel .cart-caption,
+.mcd-panel .text-button {
+  color: #c8102e;
+}
+
+.mcd-topbar {
+  background:
+    radial-gradient(circle at top right, rgba(255, 199, 44, 0.28), transparent 38%),
+    linear-gradient(180deg, rgba(255, 247, 221, 0.72) 0%, rgba(255, 247, 221, 0) 100%);
+}
+
+.mcd-hero-card,
+.mcd-menu-tile,
+.mcd-reward-card {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(16px);
+}
+
+.mcd-hero-card {
+  margin-top: 18px;
+  border-radius: var(--radius-xl);
+  padding: 22px;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(255, 255, 255, 0.55), transparent 25%),
+    linear-gradient(135deg, #c8102e 0%, #db102d 48%, #ffc72c 100%);
+  color: #ffffff;
+}
+
+.mcd-hero-card .hero-copy h2 {
+  font-size: 1.74rem;
+}
+
+.mcd-hero-visual {
+  position: relative;
+  min-height: 240px;
+}
+
+.mcd-arches {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 132px;
+  height: 120px;
+  border-top: 18px solid #ffc72c;
+  border-right: 18px solid #ffc72c;
+  border-left: 18px solid #ffc72c;
+  border-radius: 70px 70px 0 0;
+  filter: drop-shadow(0 12px 18px rgba(88, 38, 0, 0.18));
+}
+
+.mcd-arches::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  width: 18px;
+  height: 116px;
+  border-radius: 999px 999px 0 0;
+  background: #ffc72c;
+  transform: translateX(-50%);
+}
+
+.mcd-burger {
+  position: absolute;
+  right: 12px;
+  bottom: 22px;
+  width: 132px;
+  height: 96px;
+}
+
+.mcd-burger span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  display: block;
+}
+
+.mcd-bun--top {
+  top: 0;
+  height: 38px;
+  border-radius: 70px 70px 18px 18px;
+  background: linear-gradient(180deg, #f5b75c 0%, #df842c 100%);
+}
+
+.mcd-bun--top::before {
+  content: "";
+  position: absolute;
+  inset: 10px 24px auto;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 244, 210, 0.88);
+  box-shadow:
+    30px -2px 0 rgba(255, 244, 210, 0.74),
+    50px 5px 0 rgba(255, 244, 210, 0.7);
+}
+
+.mcd-cheese {
+  top: 38px;
+  height: 20px;
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 70% 42%, 50% 100%, 30% 42%, 12% 100%);
+  background: #ffc72c;
+}
+
+.mcd-patty {
+  top: 54px;
+  height: 24px;
+  border-radius: 999px;
+  background: #6f341b;
+}
+
+.mcd-bun--bottom {
+  bottom: 0;
+  height: 22px;
+  border-radius: 16px 16px 30px 30px;
+  background: #df842c;
+}
+
+.mcd-fries {
+  position: absolute;
+  left: 4px;
+  bottom: 12px;
+  width: 78px;
+  height: 102px;
+  border-radius: 16px 16px 22px 22px;
+  background: linear-gradient(180deg, #ffc72c 0%, #ffc72c 24%, #c8102e 24%, #c8102e 100%);
+  box-shadow: inset 0 -10px 0 rgba(255, 255, 255, 0.12);
+}
+
+.mcd-fries::before {
+  content: "";
+  position: absolute;
+  top: -36px;
+  left: 8px;
+  width: 13px;
+  height: 54px;
+  border-radius: 999px;
+  background: #ffd65a;
+  box-shadow:
+    16px 4px 0 #ffd65a,
+    32px -4px 0 #ffd65a,
+    48px 2px 0 #ffd65a;
+}
+
+.mcd-panel .promo-card--accent {
+  background: linear-gradient(180deg, #fff1b8 0%, #ffffff 100%);
+}
+
+.mcd-daypart-tabs {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.mcd-daypart-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.mcd-daypart-tab {
+  flex: 0 0 auto;
+  min-height: 40px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 16px;
+  background: rgba(255, 255, 255, 0.84);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(70, 42, 0, 0.08);
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    opacity 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.mcd-daypart-tab.is-active {
+  background: #ffc72c;
+  color: #2b1d08;
+}
+
+.mcd-daypart-tab:hover,
+.mcd-card-button:hover {
+  transform: translateY(-1px);
+}
+
+.mcd-daypart-tab:active,
+.mcd-card-button:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.mcd-daypart-tab:focus-visible,
+.mcd-card-button:focus-visible {
+  outline: 3px solid rgba(255, 199, 44, 0.64);
+  outline-offset: 2px;
+}
+
+.mcd-feature-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.mcd-menu-tile {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+}
+
+.mcd-menu-tile h4 {
+  margin: 2px 0 8px;
+  font-size: 1.08rem;
+}
+
+.mcd-menu-tile p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.mcd-menu-tile--disabled {
+  opacity: 0.68;
+}
+
+.mcd-food-icon {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fff1c2 0%, #ffd973 100%);
+  overflow: hidden;
+}
+
+.mcd-food-icon::before,
+.mcd-food-icon::after {
+  content: "";
+  position: absolute;
+}
+
+.mcd-food-icon--burger::before {
+  left: 13px;
+  top: 24px;
+  width: 60px;
+  height: 28px;
+  border-radius: 40px 40px 12px 12px;
+  background: #df842c;
+  box-shadow:
+    0 18px 0 #6f341b,
+    0 32px 0 #df842c;
+}
+
+.mcd-food-icon--burger::after {
+  left: 12px;
+  top: 48px;
+  width: 62px;
+  height: 12px;
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 66% 35%, 48% 100%, 30% 35%, 14% 100%);
+  background: #ffc72c;
+}
+
+.mcd-food-icon--nuggets::before {
+  left: 16px;
+  top: 23px;
+  width: 24px;
+  height: 22px;
+  border-radius: 45% 55% 50% 50%;
+  background: #c47a2c;
+  box-shadow:
+    25px 2px 0 #d28a32,
+    10px 26px 0 #b96c24,
+    37px 28px 0 #d28a32;
+}
+
+.mcd-food-icon--nuggets::after {
+  left: 18px;
+  bottom: 12px;
+  width: 50px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.mcd-food-icon--coffee::before {
+  left: 24px;
+  top: 22px;
+  width: 36px;
+  height: 46px;
+  border-radius: 10px 10px 16px 16px;
+  background: #ffffff;
+  box-shadow: inset 0 10px 0 #c8102e;
+}
+
+.mcd-food-icon--coffee::after {
+  left: 32px;
+  top: 10px;
+  width: 22px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.mcd-tile-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mcd-price {
+  color: #c8102e;
+  font-size: 1.35rem;
+}
+
+.mcd-card-button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 18px;
+  background: #ffc72c;
+  color: #2b1d08;
+  cursor: pointer;
+  font-weight: 800;
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    opacity 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.mcd-card-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+  transform: none;
+  box-shadow: none;
+}
+
+.mcd-rewards-block {
+  padding-bottom: 2px;
+}
+
+.mcd-reward-card {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(255, 199, 44, 0.35), transparent 28%),
+    linear-gradient(135deg, #ffffff 0%, #fff6d9 100%);
+}
+
+.mcd-reward-card p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.mcd-reward-points {
+  margin: 0 0 6px !important;
+  color: #c8102e !important;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.mcd-reward-card .secondary-button {
+  background: #c8102e;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.mcd-service-grid .status-card--muted {
+  background: rgba(255, 255, 255, 0.62);
+  opacity: 0.78;
+}
+
+.mcd-cart-bar {
+  background: linear-gradient(180deg, rgba(246, 239, 225, 0) 0%, rgba(246, 239, 225, 0.92) 24%, #f6efe1 100%);
+}
+
+.mcd-cart-bar .checkout-button {
+  background: #c8102e;
+  color: #ffffff;
+}
+
 .toast {
   position: fixed;
   left: 50%;
@@ -758,11 +1224,13 @@ button {
 }
 
 @media (max-width: 520px) {
-  .hero-card {
+  .hero-card,
+  .mcd-hero-card {
     grid-template-columns: 1fr;
   }
 
-  .hero-visual {
+  .hero-visual,
+  .mcd-hero-visual {
     min-height: 190px;
   }
 
@@ -771,6 +1239,7 @@ button {
   }
 
   .coupon-card,
+  .mcd-reward-card,
   .cart-bar,
   .menu-card__footer,
   .hero-actions {
@@ -778,11 +1247,21 @@ button {
     align-items: stretch;
   }
 
+  .mcd-menu-tile {
+    grid-template-columns: 76px 1fr;
+  }
+
+  .mcd-food-icon {
+    width: 76px;
+    height: 76px;
+  }
+
   .menu-card__footer {
     gap: 12px;
   }
 
   .checkout-button,
+  .mcd-card-button,
   .secondary-button,
   .primary-button {
     width: 100%;

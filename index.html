@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>KFC 风格 iPhone 点餐页</title>
+    <title>双品牌 iPhone 点餐页</title>
     <meta
       name="description"
-      content="一个 KFC 风格的 iPhone 移动端点餐网页演示，包含套餐推荐、分类筛选、优惠券与购物车交互。"
+      content="一个支持 KFC 与麦当劳风格切换的 iPhone 移动端点餐网页演示，包含套餐推荐、品牌 Tab、优惠券与购物车交互。"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,154 +20,395 @@
     <div class="page-shell">
       <aside class="desktop-note">
         <p class="eyebrow">MOBILE FIRST CONCEPT</p>
-        <h1>肯德基风格 iPhone 网页</h1>
+        <h1>双品牌 iPhone 点餐页</h1>
         <p>
-          以 iPhone 视口为核心做了信息层级、触达 CTA、分类筛选、购物车和多状态处理；桌面端保持居中预览，移动端无缝全宽使用。
+          新增品牌 Tab，可在肯德基与麦当劳风格之间切换；两套页面都保留 iPhone
+          触达路径、卡片层级、品牌色彩与可操作反馈。
         </p>
         <ul>
-          <li>品牌红白配色与克制的卡片系统</li>
-          <li>加载、空态、错误、禁用、悬停、激活态齐备</li>
-          <li>不引入依赖，纯 HTML / CSS / JS 即可运行</li>
+          <li>品牌级 Tab 支持点击与键盘切换</li>
+          <li>麦当劳页采用金拱门视觉、会员权益与麦乐送信息架构</li>
+          <li>不引入依赖，继续使用纯 HTML / CSS / JS</li>
         </ul>
       </aside>
 
-      <main class="phone-frame" aria-label="KFC 风格 iPhone 页面预览">
+      <main class="phone-frame" aria-label="双品牌 iPhone 页面预览">
         <div class="phone-screen">
-          <header class="topbar">
+          <div class="screen-chrome">
             <div class="statusbar" aria-hidden="true">
               <span>9:41</span>
               <div class="dynamic-island"></div>
               <span>5G 100%</span>
             </div>
 
-            <div class="location-row">
-              <div>
-                <p class="section-label">配送到</p>
-                <button class="location-trigger" type="button">
-                  上海市静安区 · iPhone 优享送
-                  <span aria-hidden="true">▾</span>
+            <nav class="experience-tabs" role="tablist" aria-label="品牌页面">
+              <button
+                class="experience-tab is-active"
+                id="kfc-tab"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="kfc-panel"
+                data-experience-tab="kfc"
+              >
+                KFC 风格
+              </button>
+              <button
+                class="experience-tab"
+                id="mcd-tab"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="mcd-panel"
+                tabindex="-1"
+                data-experience-tab="mcd"
+              >
+                麦当劳风格
+              </button>
+            </nav>
+          </div>
+
+          <section
+            class="experience-panel is-active"
+            id="kfc-panel"
+            role="tabpanel"
+            aria-labelledby="kfc-tab"
+            data-experience-panel="kfc"
+          >
+            <header class="topbar">
+              <div class="location-row">
+                <div>
+                  <p class="section-label">配送到</p>
+                  <button class="location-trigger" type="button">
+                    上海市静安区 · iPhone 优享送
+                    <span aria-hidden="true">▾</span>
+                  </button>
+                </div>
+                <button class="icon-button" type="button" aria-label="查看消息">
+                  <span aria-hidden="true">🔔</span>
                 </button>
               </div>
-              <button class="icon-button" type="button" aria-label="查看消息">
-                <span aria-hidden="true">🔔</span>
-              </button>
-            </div>
 
-            <section class="hero-card">
-              <div class="hero-copy">
-                <p class="hero-badge">KFC SUPER DEAL</p>
-                <h2>疯狂星期四 · iPhone 专享桶</h2>
-                <p>
-                  香辣鸡腿堡、吮指原味鸡、薯条与冰可乐一屏直达，25 分钟内极速送达。
-                </p>
-                <div class="hero-actions">
-                  <button class="primary-button" type="button" data-scroll-target="#menu-section">
-                    立即点餐
-                  </button>
-                  <button class="secondary-button" type="button">查看门店</button>
+              <section class="hero-card">
+                <div class="hero-copy">
+                  <p class="hero-badge">KFC SUPER DEAL</p>
+                  <h2>疯狂星期四 · iPhone 专享桶</h2>
+                  <p>
+                    香辣鸡腿堡、吮指原味鸡、薯条与冰可乐一屏直达，25 分钟内极速送达。
+                  </p>
+                  <div class="hero-actions">
+                    <button class="primary-button" type="button" data-scroll-target="#menu-section">
+                      立即点餐
+                    </button>
+                    <button class="secondary-button" type="button">查看门店</button>
+                  </div>
+                </div>
+                <div class="hero-visual" aria-hidden="true">
+                  <div class="bucket-lid"></div>
+                  <div class="bucket-body">
+                    <span class="stripe"></span>
+                    <span class="stripe"></span>
+                    <span class="stripe"></span>
+                  </div>
+                  <div class="fries"></div>
+                  <div class="drink"></div>
+                </div>
+              </section>
+            </header>
+
+            <section class="promo-strip" aria-label="优惠信息">
+              <article class="promo-card promo-card--accent">
+                <p class="promo-title">限时优惠</p>
+                <strong>买 1 桶立减 ¥18</strong>
+                <span>结算时自动使用</span>
+              </article>
+              <article class="promo-card">
+                <p class="promo-title">配送状态</p>
+                <strong>22 分钟送达</strong>
+                <span>高峰期已优先排队</span>
+              </article>
+            </section>
+
+            <section class="section-block" id="menu-section">
+              <div class="section-head">
+                <div>
+                  <p class="section-label">菜单</p>
+                  <h3>爆款套餐</h3>
+                </div>
+                <button class="text-button" type="button" id="refreshButton">刷新菜单</button>
+              </div>
+
+              <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="菜单分类"></div>
+
+              <div class="feedback-panel is-hidden" id="loadingState" aria-live="polite">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+              </div>
+
+              <div class="feedback-panel error-panel is-hidden" id="errorState" role="alert">
+                <h4>菜单同步失败</h4>
+                <p>当前网络波动，暂时无法拉取最新套餐，请稍后重试。</p>
+                <button class="primary-button" type="button" id="retryButton">重新加载</button>
+              </div>
+
+              <div class="feedback-panel empty-panel is-hidden" id="emptyState">
+                <h4>这个分类暂时售罄</h4>
+                <p>换一个分类看看，或者直接查看今日推荐组合。</p>
+              </div>
+
+              <div class="menu-list" id="menuList"></div>
+            </section>
+
+            <section class="section-block highlight-block">
+              <div class="section-head">
+                <div>
+                  <p class="section-label">会员券包</p>
+                  <h3>今晚再省一点</h3>
                 </div>
               </div>
-              <div class="hero-visual" aria-hidden="true">
-                <div class="bucket-lid"></div>
-                <div class="bucket-body">
-                  <span class="stripe"></span>
-                  <span class="stripe"></span>
-                  <span class="stripe"></span>
+
+              <article class="coupon-card">
+                <div>
+                  <p class="coupon-value">¥12</p>
+                  <p class="coupon-meta">满 ¥59 可用 · 堂食/外送通用</p>
                 </div>
-                <div class="fries"></div>
-                <div class="drink"></div>
+                <button class="secondary-button" id="couponButton" type="button">立即领取</button>
+              </article>
+            </section>
+
+            <section class="section-block status-grid" aria-label="服务说明">
+              <article class="status-card">
+                <span aria-hidden="true">🛵</span>
+                <strong>极速配送</strong>
+                <p>骑手已在 3 公里内待命</p>
+              </article>
+              <article class="status-card">
+                <span aria-hidden="true">🍗</span>
+                <strong>现炸现做</strong>
+                <p>下单后开始备餐，口感更稳定</p>
+              </article>
+              <article class="status-card">
+                <span aria-hidden="true">📱</span>
+                <strong>iPhone 友好</strong>
+                <p>为窄屏触达与单手操作优化</p>
+              </article>
+            </section>
+
+            <footer class="cart-bar">
+              <div>
+                <p class="cart-caption">已选商品</p>
+                <strong id="cartSummary">0 件 · ¥0</strong>
+              </div>
+              <button class="checkout-button" id="checkoutButton" type="button" disabled>
+                去结算
+              </button>
+            </footer>
+          </section>
+
+          <section
+            class="experience-panel mcd-panel"
+            id="mcd-panel"
+            role="tabpanel"
+            aria-labelledby="mcd-tab"
+            data-experience-panel="mcd"
+            hidden
+          >
+            <header class="topbar mcd-topbar">
+              <div class="location-row">
+                <div>
+                  <p class="section-label">麦乐送到</p>
+                  <button class="location-trigger" type="button">
+                    上海市静安区 · 金拱门极速达
+                    <span aria-hidden="true">▾</span>
+                  </button>
+                </div>
+                <button class="icon-button" type="button" aria-label="查看麦当劳订单消息">
+                  <span aria-hidden="true">🍟</span>
+                </button>
+              </div>
+
+              <section class="mcd-hero-card">
+                <div class="hero-copy">
+                  <p class="hero-badge">GOLDEN ARCHES DROP</p>
+                  <h2>麦辣鸡腿堡 · iPhone 轻快点</h2>
+                  <p>
+                    金黄薯条、麦乐鸡与冰饮组合高亮展示，围绕单手下单、会员价与麦乐送路径优化。
+                  </p>
+                  <div class="hero-actions">
+                    <button class="primary-button" type="button" data-scroll-target="#mcd-menu-section">
+                      查看麦乐送
+                    </button>
+                    <button class="secondary-button" type="button" data-toast-message="金拱门会员券已放入账户">
+                      领会员券
+                    </button>
+                  </div>
+                </div>
+                <div class="mcd-hero-visual" aria-hidden="true">
+                  <div class="mcd-arches"></div>
+                  <div class="mcd-burger">
+                    <span class="mcd-bun mcd-bun--top"></span>
+                    <span class="mcd-cheese"></span>
+                    <span class="mcd-patty"></span>
+                    <span class="mcd-bun mcd-bun--bottom"></span>
+                  </div>
+                  <div class="mcd-fries"></div>
+                </div>
+              </section>
+            </header>
+
+            <section class="promo-strip" aria-label="麦当劳优惠信息">
+              <article class="promo-card promo-card--accent">
+                <p class="promo-title">APP 会员价</p>
+                <strong>麦旋风 ¥9.9</strong>
+                <span>今日 23:00 前可用</span>
+              </article>
+              <article class="promo-card">
+                <p class="promo-title">麦乐送</p>
+                <strong>18 分钟送达</strong>
+                <span>备餐进度实时同步</span>
+              </article>
+              <article class="promo-card">
+                <p class="promo-title">到店取餐</p>
+                <strong>免排队取号</strong>
+                <span>靠近门店自动提醒</span>
+              </article>
+            </section>
+
+            <section class="section-block" id="mcd-menu-section">
+              <div class="section-head">
+                <div>
+                  <p class="section-label">麦当劳菜单</p>
+                  <h3>金拱门热卖</h3>
+                </div>
+                <button class="text-button" type="button" data-toast-message="麦当劳菜单已同步到当前时段">
+                  同步菜单
+                </button>
+              </div>
+
+              <div class="mcd-daypart-tabs" aria-label="用餐时段筛选">
+                <button class="mcd-daypart-tab" type="button" aria-pressed="false" data-daypart-tab data-daypart-message="早餐灵感已就绪">
+                  早餐
+                </button>
+                <button class="mcd-daypart-tab is-active" type="button" aria-pressed="true" data-daypart-tab data-daypart-message="正餐热卖已展开">
+                  正餐
+                </button>
+                <button class="mcd-daypart-tab" type="button" aria-pressed="false" data-daypart-tab data-daypart-message="甜品站推荐已展开">
+                  甜品站
+                </button>
+              </div>
+
+              <div class="mcd-feature-grid">
+                <article class="mcd-menu-tile">
+                  <div class="mcd-food-icon mcd-food-icon--burger" aria-hidden="true"></div>
+                  <div>
+                    <p class="section-label">APP 热卖</p>
+                    <h4>麦辣鸡腿堡中薯餐</h4>
+                    <p>香辣鸡腿堡、中薯与可乐的经典组合，突出高峰期快速下单路径。</p>
+                  </div>
+                  <div class="mcd-tile-footer">
+                    <strong class="mcd-price">¥34</strong>
+                    <button
+                      class="mcd-card-button"
+                      type="button"
+                      data-mcd-add
+                      data-product-name="麦辣鸡腿堡中薯餐"
+                      data-product-price="34"
+                    >
+                      加入
+                    </button>
+                  </div>
+                </article>
+
+                <article class="mcd-menu-tile">
+                  <div class="mcd-food-icon mcd-food-icon--nuggets" aria-hidden="true"></div>
+                  <div>
+                    <p class="section-label">分享友好</p>
+                    <h4>麦乐鸡 10 块派对盒</h4>
+                    <p>配双拼酱料，适合多人分享，卡片展示剩余份数与轻量 CTA。</p>
+                  </div>
+                  <div class="mcd-tile-footer">
+                    <strong class="mcd-price">¥25</strong>
+                    <button
+                      class="mcd-card-button"
+                      type="button"
+                      data-mcd-add
+                      data-product-name="麦乐鸡派对盒"
+                      data-product-price="25"
+                    >
+                      加入
+                    </button>
+                  </div>
+                </article>
+
+                <article class="mcd-menu-tile mcd-menu-tile--disabled">
+                  <div class="mcd-food-icon mcd-food-icon--coffee" aria-hidden="true"></div>
+                  <div>
+                    <p class="section-label">McCafé</p>
+                    <h4>冰拿铁轻食组合</h4>
+                    <p>当前门店咖啡机维护中，禁用态保留清晰原因与一致视觉。</p>
+                  </div>
+                  <div class="mcd-tile-footer">
+                    <strong class="mcd-price">¥28</strong>
+                    <button class="mcd-card-button" type="button" disabled>暂不可点</button>
+                  </div>
+                </article>
               </div>
             </section>
-          </header>
 
-          <section class="promo-strip" aria-label="优惠信息">
-            <article class="promo-card promo-card--accent">
-              <p class="promo-title">限时优惠</p>
-              <strong>买 1 桶立减 ¥18</strong>
-              <span>结算时自动使用</span>
-            </article>
-            <article class="promo-card">
-              <p class="promo-title">配送状态</p>
-              <strong>22 分钟送达</strong>
-              <span>高峰期已优先排队</span>
-            </article>
-          </section>
-
-          <section class="section-block" id="menu-section">
-            <div class="section-head">
-              <div>
-                <p class="section-label">菜单</p>
-                <h3>爆款套餐</h3>
+            <section class="section-block mcd-rewards-block">
+              <div class="section-head">
+                <div>
+                  <p class="section-label">金拱门会员</p>
+                  <h3>积分与权益</h3>
+                </div>
               </div>
-              <button class="text-button" type="button" id="refreshButton">刷新菜单</button>
-            </div>
 
-            <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="菜单分类"></div>
+              <article class="mcd-reward-card">
+                <div>
+                  <p class="mcd-reward-points">1,280</p>
+                  <p>积分可兑换薯条、派与甜品站单品</p>
+                </div>
+                <button class="secondary-button" type="button" data-toast-message="已打开积分兑换演示">
+                  去兑换
+                </button>
+              </article>
+            </section>
 
-            <div class="feedback-panel is-hidden" id="loadingState" aria-live="polite">
-              <div class="skeleton-card"></div>
-              <div class="skeleton-card"></div>
-              <div class="skeleton-card"></div>
-            </div>
+            <section class="section-block status-grid mcd-service-grid" aria-label="麦当劳服务状态">
+              <article class="status-card">
+                <span aria-hidden="true">⚡</span>
+                <strong>18 分钟送达</strong>
+                <p>备餐、骑手、送达节点一屏可见</p>
+              </article>
+              <article class="status-card">
+                <span aria-hidden="true">🏁</span>
+                <strong>到店免排队</strong>
+                <p>提前取号，靠近门店自动提醒</p>
+              </article>
+              <article class="status-card status-card--muted">
+                <span aria-hidden="true">☕</span>
+                <strong>部分售罄</strong>
+                <p>咖啡类暂不可点，保留明确禁用态</p>
+              </article>
+            </section>
 
-            <div class="feedback-panel error-panel is-hidden" id="errorState" role="alert">
-              <h4>菜单同步失败</h4>
-              <p>当前网络波动，暂时无法拉取最新套餐，请稍后重试。</p>
-              <button class="primary-button" type="button" id="retryButton">重新加载</button>
-            </div>
-
-            <div class="feedback-panel empty-panel is-hidden" id="emptyState">
-              <h4>这个分类暂时售罄</h4>
-              <p>换一个分类看看，或者直接查看今日推荐组合。</p>
-            </div>
-
-            <div class="menu-list" id="menuList"></div>
-          </section>
-
-          <section class="section-block highlight-block">
-            <div class="section-head">
+            <footer class="cart-bar mcd-cart-bar">
               <div>
-                <p class="section-label">会员券包</p>
-                <h3>今晚再省一点</h3>
+                <p class="cart-caption">麦乐送袋</p>
+                <strong id="mcdCartSummary">0 件 · ¥0</strong>
               </div>
-            </div>
-
-            <article class="coupon-card">
-              <div>
-                <p class="coupon-value">¥12</p>
-                <p class="coupon-meta">满 ¥59 可用 · 堂食/外送通用</p>
-              </div>
-              <button class="secondary-button" id="couponButton" type="button">立即领取</button>
-            </article>
+              <button
+                class="checkout-button"
+                id="mcdCheckoutButton"
+                type="button"
+                data-toast-message="演示页暂未接入真实麦乐送支付"
+                disabled
+              >
+                模拟下单
+              </button>
+            </footer>
           </section>
-
-          <section class="section-block status-grid" aria-label="服务说明">
-            <article class="status-card">
-              <span aria-hidden="true">🛵</span>
-              <strong>极速配送</strong>
-              <p>骑手已在 3 公里内待命</p>
-            </article>
-            <article class="status-card">
-              <span aria-hidden="true">🍗</span>
-              <strong>现炸现做</strong>
-              <p>下单后开始备餐，口感更稳定</p>
-            </article>
-            <article class="status-card">
-              <span aria-hidden="true">📱</span>
-              <strong>iPhone 友好</strong>
-              <p>为窄屏触达与单手操作优化</p>
-            </article>
-          </section>
-
-          <footer class="cart-bar">
-            <div>
-              <p class="cart-caption">已选商品</p>
-              <strong id="cartSummary">0 件 · ¥0</strong>
-            </div>
-            <button class="checkout-button" id="checkoutButton" type="button" disabled>
-              去结算
-            </button>
-          </footer>
         </div>
       </main>
     </div>
