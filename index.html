@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Astra 系列静态展示页，呈现轻盈设备、产品矩阵与服务入口。"
+    >
+    <title>Astra Showcase</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header" data-site-header>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="brand-link" href="#top" aria-label="Astra 首页">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Astra</span>
+        </a>
+        <ul class="nav-links" aria-label="产品分类">
+          <li><a href="#astrabook">AstraBook</a></li>
+          <li><a href="#lineup">AstraPhone</a></li>
+          <li><a href="#studio">Studio</a></li>
+          <li><a href="#support">支持</a></li>
+        </ul>
+        <a class="nav-action" href="#lineup">选购</a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">全新 AstraBook Air</p>
+          <h1 id="hero-title">轻到像灵感，快到不等你。</h1>
+          <p class="hero-subtitle">
+            超薄一体机身、全天候续航与沉浸式 Liquid Canvas 屏幕，为移动创作而生。
+          </p>
+          <div class="hero-actions" aria-label="AstraBook Air 操作">
+            <a class="primary-link" href="#astrabook">进一步了解</a>
+            <a class="secondary-link" href="#lineup">查看机型</a>
+          </div>
+        </div>
+        <div class="hero-media" aria-label="AstraBook Air 产品视觉">
+          <img
+            src="assets/astra-hero.svg"
+            width="1180"
+            height="760"
+            alt="AstraBook Air、AstraPhone 与平板设备的组合产品图"
+          >
+        </div>
+      </section>
+
+      <section class="intro-strip" aria-label="产品亮点">
+        <article>
+          <strong>18 小时</strong>
+          <span>典型续航</span>
+        </article>
+        <article>
+          <strong>1.12 千克</strong>
+          <span>轻盈机身</span>
+        </article>
+        <article>
+          <strong>3 纳米</strong>
+          <span>Aurora 芯片</span>
+        </article>
+      </section>
+
+      <section class="feature-band" id="astrabook" aria-labelledby="astrabook-title">
+        <div class="section-heading">
+          <p class="eyebrow">AstraBook Pro</p>
+          <h2 id="astrabook-title">性能，安静释放。</h2>
+          <p>
+            从 4K 剪辑到大型文档，AstraBook Pro 让高负载工作保持顺滑，也保持冷静。
+          </p>
+        </div>
+        <div class="feature-showcase">
+          <img
+            src="assets/product-laptop.svg"
+            width="980"
+            height="620"
+            alt="展开状态的 AstraBook Pro 笔记本电脑"
+          >
+        </div>
+      </section>
+
+      <section class="product-lineup" id="lineup" aria-labelledby="lineup-title">
+        <div class="section-heading">
+          <p class="eyebrow">系列产品</p>
+          <h2 id="lineup-title">挑一台，刚好适合你。</h2>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <img
+              src="assets/product-phone.svg"
+              width="420"
+              height="360"
+              alt="深蓝色 AstraPhone Max 手机"
+            >
+            <div>
+              <p class="product-kicker">AstraPhone Max</p>
+              <h3>更大的镜头，更小的等待。</h3>
+              <p>4800 万像素主摄与 ProMotion 显示，适合拍摄、剪辑和分享。</p>
+            </div>
+            <a href="#support" aria-label="了解 AstraPhone Max">了解更多</a>
+          </article>
+
+          <article class="product-card product-card-dark">
+            <img
+              src="assets/product-watch.svg"
+              width="420"
+              height="360"
+              alt="晨光色 AstraWatch 智能手表"
+            >
+            <div>
+              <p class="product-kicker">AstraWatch</p>
+              <h3>把健康提醒戴在腕上。</h3>
+              <p>全天候体征记录、运动模式和紧急联络，为日常多添一层安心。</p>
+            </div>
+            <a href="#support" aria-label="了解 AstraWatch">了解更多</a>
+          </article>
+
+          <article class="product-card">
+            <img
+              src="assets/product-tablet.svg"
+              width="420"
+              height="360"
+              alt="银色 AstraPad 平板电脑与触控笔"
+            >
+            <div>
+              <p class="product-kicker">AstraPad Studio</p>
+              <h3>把草图变成作品。</h3>
+              <p>高亮度屏幕、低延迟笔触与桌面级应用，适合学习和创作。</p>
+            </div>
+            <a href="#studio" aria-label="了解 AstraPad Studio">了解更多</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="studio-band" id="studio" aria-labelledby="studio-title">
+        <div>
+          <p class="eyebrow">Astra Studio Display</p>
+          <h2 id="studio-title">一眼进入工作状态。</h2>
+          <p>
+            5K 视网膜显示、空间音频和桌面级摄像头，把会议、设计和日常办公放在同一块清晰画布上。
+          </p>
+          <a class="secondary-link" href="#support">预约体验</a>
+        </div>
+        <img
+          src="assets/studio-display.svg"
+          width="760"
+          height="540"
+          alt="Astra Studio Display 显示器"
+        >
+      </section>
+
+      <section class="support-strip" id="support" aria-labelledby="support-title">
+        <div class="section-heading">
+          <p class="eyebrow">服务与支持</p>
+          <h2 id="support-title">从上手到换新，都简单。</h2>
+        </div>
+        <div class="support-grid">
+          <article>
+            <h3>个性化设置</h3>
+            <p>线上预约专家，完成数据迁移、隐私设置和常用应用配置。</p>
+          </article>
+          <article>
+            <h3>以旧换新</h3>
+            <p>评估旧设备价值，在购买下一台 Astra 设备时直接抵扣。</p>
+          </article>
+          <article>
+            <h3>免息分期</h3>
+            <p>支持灵活付款方案，让升级计划更容易安排。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Copyright <span data-current-year>2026</span> Astra Showcase. Static demo.</p>
+      <a href="#top">回到顶部</a>
+    </footer>
+  </body>
+</html>

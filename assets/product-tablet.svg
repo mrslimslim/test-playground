@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 420 360">
+  <title>AstraPad Studio render</title>
+  <defs>
+    <linearGradient id="padScreen" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8fbff"/>
+      <stop offset=".5" stop-color="#dceffc"/>
+      <stop offset="1" stop-color="#d7eadb"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-20%" width="160%" height="150%">
+      <feDropShadow dx="0" dy="20" stdDeviation="17" flood-color="#1d2530" flood-opacity=".24"/>
+    </filter>
+  </defs>
+  <rect width="420" height="360" fill="none"/>
+  <g filter="url(#shadow)">
+    <rect x="54" y="58" width="282" height="220" rx="28" fill="#dfe4eb"/>
+    <rect x="70" y="74" width="250" height="188" rx="18" fill="url(#padScreen)"/>
+    <path d="M92 218c66-76 136-86 210-27v51H92v-24Z" fill="#96c9b2" opacity=".9"/>
+    <path d="M254 88c28 18 43 50 31 82-15 38-62 50-96 28-34-23-39-75-8-103 20-18 49-22 73-7Z" fill="#f0b49a" opacity=".85"/>
+    <rect x="316" y="254" width="70" height="12" rx="6" transform="rotate(-33 316 254)" fill="#f6f7fa"/>
+    <rect x="378" y="214" width="18" height="12" rx="6" transform="rotate(-33 378 214)" fill="#bcc3cc"/>
+  </g>
+</svg>

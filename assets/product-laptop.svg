@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 980 620">
+  <title>AstraBook Pro render</title>
+  <defs>
+    <linearGradient id="screen" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#96d8ff"/>
+      <stop offset=".5" stop-color="#f9fbfd"/>
+      <stop offset="1" stop-color="#9bd5b9"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f1f3f6"/>
+      <stop offset="1" stop-color="#c8ced7"/>
+    </linearGradient>
+    <filter id="shadow" x="-12%" y="-20%" width="124%" height="150%">
+      <feDropShadow dx="0" dy="28" stdDeviation="22" flood-color="#1a2432" flood-opacity=".22"/>
+    </filter>
+  </defs>
+  <rect width="980" height="620" fill="none"/>
+  <g filter="url(#shadow)">
+    <path d="M164 72c0-22 18-40 40-40h572c22 0 40 18 40 40v368H164V72Z" fill="#dfe4ea"/>
+    <path d="M188 79c0-13 11-24 24-24h556c13 0 24 11 24 24v336H188V79Z" fill="#101216"/>
+    <path d="M214 83h552v306H214z" fill="url(#screen)"/>
+    <path d="M86 440h808l64 74c8 10 1 25-12 25H34c-13 0-20-15-12-25l64-74Z" fill="url(#body)"/>
+    <path d="M405 459h170l22 24H383l22-24Z" fill="#aeb6c2"/>
+  </g>
+</svg>
